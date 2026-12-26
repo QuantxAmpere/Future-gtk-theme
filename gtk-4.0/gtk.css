@@ -1,0 +1,243 @@
+@import url("base.css");
+@import url("base-tweaks.css");
+/* Future: the light blue of the tool wall, slate text, and thin lines of light. Little color, much brightness. */
+@define-color mist #e0eaf0;
+@define-color mist_light #edf3f6;
+@define-color mist_dark #d3dfe6;
+@define-color white_blue #f6f9fb;
+@define-color slate #15232d;
+@define-color slate_soft #435763;
+@define-color hairline #a9bcc7;
+@define-color outline #86a0ae;
+@define-color disabled_text #64798a;
+@define-color signal #286f95;
+@define-color signal_bright #4aa3cc;
+@define-color light_line #6cbbdf;
+@define-color lit #c6e0ed;
+@define-color lit_strong #a9d2e7;
+@define-color glass #1b2a34;
+@define-color glass_text #e8e2d0;
+@define-color soft_red #f0c9c3;
+@define-color soft_green #c4e0cd;
+@define-color soft_amber #f1dcb4;
+@define-color soft_purple #dccfe6;
+
+@define-color accent_bg_color @signal;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #1f6288;
+@define-color destructive_bg_color #a83e36;
+@define-color destructive_fg_color #ffffff;
+@define-color destructive_color #9a302a;
+@define-color success_bg_color #2b7049;
+@define-color success_fg_color #ffffff;
+@define-color success_color #25613f;
+@define-color warning_bg_color #e3b45c;
+@define-color warning_fg_color @slate;
+@define-color warning_color #745200;
+@define-color error_bg_color #a83e36;
+@define-color error_fg_color #ffffff;
+@define-color error_color #9a302a;
+@define-color window_bg_color @mist;
+@define-color window_fg_color @slate;
+@define-color view_bg_color @mist_light;
+@define-color view_fg_color @slate;
+@define-color headerbar_bg_color @mist;
+@define-color headerbar_fg_color @slate;
+@define-color headerbar_border_color @hairline;
+@define-color headerbar_backdrop_color @mist;
+@define-color headerbar_shade_color @hairline;
+@define-color headerbar_darker_shade_color @hairline;
+@define-color sidebar_bg_color @mist_dark;
+@define-color sidebar_fg_color @slate;
+@define-color sidebar_backdrop_color @mist_dark;
+@define-color sidebar_shade_color @hairline;
+@define-color sidebar_border_color @hairline;
+@define-color secondary_sidebar_bg_color #dae5eb;
+@define-color secondary_sidebar_fg_color @slate;
+@define-color secondary_sidebar_backdrop_color #dae5eb;
+@define-color secondary_sidebar_shade_color @hairline;
+@define-color secondary_sidebar_border_color @hairline;
+@define-color card_bg_color @white_blue;
+@define-color card_fg_color @slate;
+@define-color card_shade_color @hairline;
+@define-color dialog_bg_color @mist;
+@define-color dialog_fg_color @slate;
+@define-color popover_bg_color @white_blue;
+@define-color popover_fg_color @slate;
+@define-color popover_shade_color @hairline;
+@define-color thumbnail_bg_color @white_blue;
+@define-color thumbnail_fg_color @slate;
+@define-color shade_color @hairline;
+@define-color scrollbar_outline_color @mist_light;
+@define-color panel_bg_color @mist;
+@define-color panel_fg_color @slate;
+@define-color borders @hairline;
+@define-color unfocused_borders @hairline;
+
+/* Everything has a thin outline. What is on, open or in focus has a line of light, like the lamps below the tables. */
+
+:root {
+  --accent-bg-color: @signal; --accent-fg-color: #ffffff; --accent-color: @accent_color;
+  --destructive-color: @destructive_color; --success-color: @success_color; --warning-color: @warning_color; --error-color: @error_color;
+  --dim-opacity: 80%; --disabled-opacity: 75%;
+  --window-radius: 12px; --border-color: @hairline; --border-opacity: 100%; --popover-shade-color: transparent;
+  --card-shade-color: @hairline;
+}
+
+/* Title bar: a line of light below the window in use */
+headerbar, .titlebar:not(headerbar) {
+  border-bottom: 1px solid @hairline; box-shadow: none;
+  background-image: linear-gradient(to right, alpha(@light_line, 0), @light_line 25%, @light_line 75%, alpha(@light_line, 0));
+  background-size: 100% 2px; background-position: 0 100%; background-repeat: no-repeat;
+}
+headerbar:backdrop, .titlebar:not(headerbar):backdrop { background-image: none; }
+/* Windows with a sidebar have one bar per part. A flat bar goes over into its page, so it has no line at all. */
+headerbar.flat, toolbarview > .top-bar:not(.raised) headerbar, .top-bar:not(.raised) headerbar { border-bottom-color: transparent; background-image: none; }
+windowcontrols > button { min-width: 26px; min-height: 26px; padding: 0; margin: 0 1px; background: none; border: 1px solid transparent; border-radius: 9999px; }
+windowcontrols > button:not(.x):hover { background-color: @lit; border-color: @outline; }
+windowcontrols > button.close:not(.x):hover { background-color: @soft_red; border-color: @destructive_color; }
+windowcontrols > button > image { background: none; }
+
+/* Outlines */
+button, entry, spinbutton:not(.vertical), popover > contents, .card, list.boxed-list, infobar > revealer > box, frame > border, scrolledwindow.frame, notebook.frame, calendar {
+  border: 1px solid @hairline;
+}
+.card, list.boxed-list, popover > contents { box-shadow: none; }
+popover > contents { box-shadow: 0 2px 8px alpha(@slate, 0.18); }
+popover > arrow { background-color: @popover_bg_color; border: 1px solid @hairline; }
+button, entry, spinbutton:not(.vertical), combobox > box > button.combo, dropdown > button { border-radius: 7px; border-color: @outline; }
+button.circular { border-radius: 9999px; }
+button.pill { border-radius: 9999px; }
+button.flat, button.sidebar-button, menubutton.flat > button { border-color: transparent; }
+button:disabled, entry:disabled, spinbutton:disabled { border-color: @hairline; }
+button.link, notebook tab button, calendar button, modelbutton, row.activatable > button.flat, scrollbar button { border-color: transparent; }
+toolbar, actionbar > revealer > box, statusbar, .inline-toolbar, searchbar > revealer > box { border: 0 solid @hairline; }
+actionbar > revealer > box { border-top-width: 1px; }
+separator { background-color: @hairline; background-image: none; }
+separator.spacer { background: none; }
+
+/* Neighbors share one line and are round only at the ends of the row. */
+.linked:not(.vertical) > button:not(:last-child), .linked:not(.vertical) > entry:not(:last-child), .linked:not(.vertical) > spinbutton:not(:last-child),
+.linked:not(.vertical) > combobox:not(:last-child) > box > button.combo { border-right-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.linked:not(.vertical) > button:not(:first-child), .linked:not(.vertical) > entry:not(:first-child), .linked:not(.vertical) > spinbutton:not(:first-child),
+.linked:not(.vertical) > combobox:not(:first-child) > box > button.combo { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.linked.vertical > button:not(:last-child), .linked.vertical > entry:not(:last-child) { border-bottom-width: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.linked.vertical > button:not(:first-child), .linked.vertical > entry:not(:first-child) { border-top-left-radius: 0; border-top-right-radius: 0; }
+splitbutton > button:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-width: 0; }
+splitbutton > menubutton > button { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+spinbutton:not(.vertical) > button { border-width: 0 0 0 1px; border-radius: 0; border-color: @hairline; }
+spinbutton:not(.vertical) > button:last-child { border-radius: 0 6px 6px 0; }
+spinbutton:not(.vertical) > button:not(.flat):not(.x):not(.link) { background-color: transparent; }
+spinbutton:not(.vertical) > text { border: none; box-shadow: none; background: none; }
+spinbutton.vertical > text { border: 0 solid @hairline; border-width: 1px 0; }
+
+/* Buttons */
+button:not(.flat):not(.x):not(.link) { background-color: @white_blue; background-image: none; color: @slate; }
+windowcontrols > button:not(.flat):not(.x):not(.link):not(:hover) { background-color: transparent; }
+button:not(.link):not(.x):not(:disabled):hover, modelbutton:hover { background-color: #ffffff; border-color: @signal_bright; color: @slate; }
+button.flat:not(.link):not(.x):not(:disabled):hover, modelbutton:not(.x):not(.y):hover, modelbutton:not(.x):not(.y):selected { background-color: @lit; border-color: transparent; color: @slate; }
+button:not(.link):not(.x):not(:disabled):active { background-color: @lit; border-color: @signal; color: @slate; }
+button:not(.link):not(.x):not(.y):checked { background-color: @lit; border-color: @signal; color: @slate; box-shadow: inset 0 -2px 0 0 @signal_bright; }
+button:not(.flat):not(.x):not(.link):disabled { background-color: transparent; color: @disabled_text; }
+button.suggested-action:not(.flat):not(.link):not(.x):not(:disabled), button.default:not(.flat):not(.link):not(.x):not(:disabled) {
+  background-color: @signal; border-color: #1d5776; color: #ffffff;
+}
+button.suggested-action:not(.flat):not(.link):not(.x):not(:disabled):hover { background-color: shade(@signal, 1.1); }
+button.suggested-action:not(.flat):not(.link):not(.x):not(:disabled):active { background-color: shade(@signal, 0.85); }
+button.destructive-action:not(.flat):not(.link):not(.x):not(:disabled) { background-color: @destructive_bg_color; border-color: #7e2a24; color: #ffffff; }
+button.destructive-action:not(.flat):not(.link):not(.x):not(:disabled):hover { background-color: shade(@destructive_bg_color, 1.1); }
+button.destructive-action:not(.flat):not(.link):not(.x):not(:disabled):active { background-color: shade(@destructive_bg_color, 0.85); }
+button.link, *:link { color: @accent_color; }
+button:focus-visible { outline-color: alpha(@signal_bright, 0.55); }
+
+/* Fields */
+entry, spinbutton:not(.vertical) { background-color: @white_blue; }
+entry:disabled, spinbutton:not(.vertical):disabled { background-color: transparent; color: @disabled_text; }
+entry:focus-within, spinbutton:not(.vertical):focus-within { border-color: @signal; box-shadow: inset 0 -2px 0 0 @signal_bright; background-color: #ffffff; outline-color: transparent; }
+entry.error { border-color: @error_color; color: @error_color; background-color: mix(@white_blue, @soft_red, 0.4); }
+placeholder { color: @slate_soft; opacity: 1; }
+
+/* Lists */
+columnview > header > button:not(.flat):not(.x):not(.link), treeview.view header button:not(.flat):not(.x):not(.link) {
+  border: none; border-bottom: 1px solid @hairline; border-radius: 0; background-color: @mist; color: @slate_soft;
+}
+treeview.view.separator { color: @hairline; }
+treeview.view:selected, .view:selected, iconview:selected, row:selected, row:selected:hover, flowboxchild:selected, columnview row:selected, gridview > child:selected,
+.navigation-sidebar > row:selected:not(.x), .navigation-sidebar > row:selected:hover:not(.x), .navigation-sidebar > row:selected:active:not(.x) {
+  background-color: @lit; color: @slate;
+}
+list > row:selected, listview > row:selected { box-shadow: inset 3px 0 0 0 @signal_bright; }
+row:hover:not(:selected):not(.x) { background-color: alpha(@lit, 0.45); }
+menubar > item:hover, menubar > item:selected { background-color: @lit; color: @slate; }
+selection, textview.view text selection, textview.view text selection:backdrop, entry selection, label selection { background-color: @lit_strong; color: @slate; }
+
+/* Check marks and switches */
+check, radio { border: 1px solid @outline; background-color: @white_blue; background-image: none; box-shadow: none; }
+check { border-radius: 5px; }
+radio { border-radius: 9999px; }
+check:not(.x):not(.y):not(.z):checked, check:not(.x):not(.y):not(.z):indeterminate, radio:not(.x):not(.y):not(.z):checked { background-color: @signal; border-color: @signal; color: #ffffff; }
+check:not(.x):not(.y):not(.z):not(.w):disabled, radio:not(.x):not(.y):not(.z):not(.w):disabled { border-color: @hairline; background-color: @mist_dark; color: @disabled_text; }
+switch, switch:not(.x):backdrop { border: 1px solid @outline; background-color: @mist_dark; }
+switch:not(.x):not(.y):checked { background-color: @signal; border-color: @signal; }
+switch:not(.x):not(.y):not(.z):disabled { border-color: @hairline; background-color: @mist_dark; }
+switch > slider, switch:not(.x):not(.y) > slider { background-color: #ffffff; border: 1px solid @outline; margin: 2px; box-shadow: none; }
+switch:not(.x):not(.y):checked > slider { border-color: #ffffff; box-shadow: 0 0 4px 0 @light_line; }
+switch:not(.x):not(.y):not(.z):disabled > slider { background-color: @mist; border-color: @hairline; }
+
+/* Amounts: a line of light in a groove */
+scale > trough, progressbar > trough, levelbar > trough { background-color: @mist_dark; border: 1px solid @hairline; border-radius: 5px; min-height: 5px; min-width: 5px; }
+scale > trough > highlight, progressbar > trough > progress, levelbar > trough > block.filled:not(.x) {
+  background-color: @signal_bright; background-image: linear-gradient(to right, @signal, @signal_bright); border-radius: 5px;
+}
+scale.vertical > trough > highlight, progressbar.vertical > trough > progress { background-image: linear-gradient(to top, @signal, @signal_bright); }
+levelbar > trough > block.empty { background-color: transparent; }
+progressbar > trough, progressbar > trough > progress, levelbar > trough > block { min-height: 6px; }
+scale:disabled > trough { background-color: transparent; }
+scale:disabled > trough > highlight { background-color: @hairline; background-image: none; }
+scale > trough > slider { background-image: none; background-color: #ffffff; border: 1px solid @outline; border-radius: 9999px; min-width: 16px; min-height: 16px; margin: -7px; box-shadow: none; }
+scale > trough > slider:hover { border-color: @signal_bright; box-shadow: 0 0 0 3px alpha(@light_line, 0.35); }
+scale:disabled > trough > slider { border-color: @hairline; background-color: @mist; }
+scrollbar { background-color: transparent; }
+scrollbar slider { background-color: #93abb8; }
+scrollbar slider:hover, scrollbar slider:active { background-color: @signal; }
+
+/* Tabs: the open one lies on the page and has a light at its upper edge. */
+notebook > header { background-color: @mist_dark; border: 0 solid @hairline; box-shadow: none; }
+notebook > header.top { border-bottom-width: 1px; }
+notebook > header.bottom { border-top-width: 1px; }
+notebook > header.left { border-right-width: 1px; }
+notebook > header.right { border-left-width: 1px; }
+notebook > header tab { border: 1px solid transparent; border-radius: 7px; color: @slate_soft; }
+notebook > header.top tab { border-bottom-width: 0; border-radius: 7px 7px 0 0; }
+notebook > header.bottom tab { border-top-width: 0; border-radius: 0 0 7px 7px; }
+notebook > header tab:not(.x):hover { background-color: alpha(@lit, 0.6); }
+notebook > header tab:not(.x):checked { background-color: @mist_light; border-color: @hairline; color: @slate; box-shadow: none; }
+notebook > header.top > tabs > tab:not(.x):checked { box-shadow: inset 0 2px 0 0 @signal_bright; }
+notebook > header.bottom > tabs > tab:not(.x):checked { box-shadow: inset 0 -2px 0 0 @signal_bright; }
+notebook > header.left > tabs > tab:not(.x):checked { box-shadow: inset 2px 0 0 0 @signal_bright; }
+notebook > header.right > tabs > tab:not(.x):checked { box-shadow: inset -2px 0 0 0 @signal_bright; }
+tabbar tab:selected { background-color: @white_blue; color: @slate; box-shadow: inset 0 0 0 1px @hairline, inset 0 -2px 0 0 @signal_bright; }
+
+/* Messages */
+infobar.info > revealer > box { background-color: @lit; color: @slate; }
+infobar.question > revealer > box { background-color: @soft_purple; color: @slate; }
+infobar.warning > revealer > box { background-color: @soft_amber; color: @slate; }
+infobar.error > revealer > box { background-color: @soft_red; color: @slate; }
+infobar.info > revealer > box, infobar.question > revealer > box, infobar.warning > revealer > box, infobar.error > revealer > box { border-radius: 0; border-width: 0 0 1px 0; }
+banner > revealer > widget { background-color: @lit; color: @slate; }
+.sidebar, .sidebar.frame, scrolledwindow.frame > viewport.sidebar, placessidebar.frame, stacksidebar { border: 0 solid @hairline; }
+.sidebar:not(.frame):not(.right) { border-right-width: 1px; }
+.sidebar.right:not(.frame) { border-left-width: 1px; }
+paned > .sidebar, paned > .sidebar:not(.frame):not(.right), paned scrolledwindow > viewport > .sidebar { border-width: 0; }
+paned > separator { background-color: @hairline; }
+statusbar, statusbar frame > border { border: none; }
+
+/* Hyprland draws the edge of a window. */
+window.csd, window.solid-csd { box-shadow: none; outline: none; }
+
+/* Hints look like the terminal: dark glass. */
+tooltip.background { background-color: @glass; border: 1px solid #3f5665; border-radius: 7px; }
+tooltip, tooltip * { color: @glass_text; }
+.osd, .osd headerbar, toast, .app-notification, popover.background.touch-selection, popover.background.magnifier { background-color: @white_blue; color: @slate; }
+.osd, toast, .app-notification { border: 1px solid @hairline; }
+.dim-label, .subtitle, .dimmed { opacity: 0.8; }

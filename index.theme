@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Future
+Comment=Calm light blue with thin lines of light, made for the future workshop wallpaper, based on adw-gtk3
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Future
+IconTheme=Future
+CursorTheme=Bibata-Modern-Classic
