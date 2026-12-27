@@ -230,3 +230,5 @@ menuitem:disabled accelerator { color: @disabled_text; }
 
 /* Thunar paints selected files itself, with the full accent color while its window is active */
 .thunar .standard-view .view:selected:not(:backdrop) { color: @accent_fg_color; }
+/* Bold names for selected files. Thunar ignores font-weight here, so draw the text twice, a bit apart */
+.thunar .standard-view .view:selected { text-shadow: 0.6px 0 currentColor; }
