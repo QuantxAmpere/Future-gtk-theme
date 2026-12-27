@@ -227,3 +227,6 @@ tooltip, tooltip * { color: @glass_text; }
 .dim-label, headerbar .subtitle { color: @slate_soft; opacity: 1; }
 menuitem accelerator, menuitem:hover accelerator, modelbutton accelerator { color: @slate_soft; }
 menuitem:disabled accelerator { color: @disabled_text; }
+
+/* Thunar paints selected files itself, with the full accent color while its window is active */
+.thunar .standard-view .view:selected:not(:backdrop) { color: @accent_fg_color; }
